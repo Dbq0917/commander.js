@@ -345,6 +345,17 @@ export interface HelpContext {
   // optional parameter for .help() and .outputHelp()
   error: boolean;
 }
+export type CompletionShell =
+  | LiteralUnion<'bash' | 'sh' | 'zsh' | 'fish' | 'powershell' | 'pwsh', string>
+  | string;
+export interface CompletionOptions {
+  /** Shell to generate completions for. */
+  shell?: CompletionShell;
+  /** Executable name to register completions for. Defaults to the command name. */
+  executable?: string;
+  /** Maximum generated script size in bytes. Defaults to 200,000. */
+  maxBytes?: number;
+}
 export interface AddHelpTextContext {
   // passed to text function used with .addHelpText()
   error: boolean;
@@ -1055,6 +1066,33 @@ export class Command {
   helpInformation(context?: HelpContext): string;
 
   /**
+   * Generate a static shell completion script from the current command tree.
+   *
+   * @param shell - shell to generate completions for
+   * @param options - completion options
+   */
+  completion(shell?: CompletionShell, options?: CompletionOptions): string;
+  completion(options?: CompletionOptions): string;
+
+  /**
+   * Alias for `.completion()`.
+   */
+  generateCompletion(
+    shell?: CompletionShell,
+    options?: CompletionOptions,
+  ): string;
+  generateCompletion(options?: CompletionOptions): string;
+
+  /**
+   * Alias for `.completion()`.
+   */
+  completionScript(
+    shell?: CompletionShell,
+    options?: CompletionOptions,
+  ): string;
+  completionScript(options?: CompletionOptions): string;
+
+  /**
    * You can pass in flags and a description to override the help
    * flags and help description for your command. Pass in false
    * to disable the built-in help option.
@@ -1112,5 +1150,42 @@ export interface ParseOptionsResult {
 export function createCommand(name?: string): Command;
 export function createOption(flags: string, description?: string): Option;
 export function createArgument(name: string, description?: string): Argument;
+
+export const MAX_COMPLETION_BYTES: number;
+export const SUPPORTED_COMPLETION_SHELLS: readonly CompletionShell[];
+export function generateCompletion(
+  command: Command,
+  shell?: CompletionShell,
+  options?: CompletionOptions,
+): string;
+export function generateCompletion(
+  command: Command,
+  options?: CompletionOptions,
+): string;
+export function completion(
+  command: Command,
+  shell?: CompletionShell,
+  options?: CompletionOptions,
+): string;
+export function completion(
+  command: Command,
+  options?: CompletionOptions,
+): string;
+export function generateBashCompletion(
+  command: Command,
+  options?: CompletionOptions,
+): string;
+export function generateZshCompletion(
+  command: Command,
+  options?: CompletionOptions,
+): string;
+export function generateFishCompletion(
+  command: Command,
+  options?: CompletionOptions,
+): string;
+export function generatePowerShellCompletion(
+  command: Command,
+  options?: CompletionOptions,
+): string;
 
 export const program: Command;

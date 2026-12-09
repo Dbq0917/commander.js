@@ -948,6 +948,18 @@ Simple properties include `sortSubcommands`, `sortOptions`, and `showGlobalOptio
 
 For more detail and examples of changing the displayed text, color, and layout, see: [Help in Depth](./docs/help-in-depth.md).
 
+## Shell completion
+
+Generate a static completion script from the current command tree for Bash, Zsh, Fish, or PowerShell. The script does not invoke your CLI when the user presses Tab, and includes the commands, aliases, visible options, and fixed `choices` values currently registered. Hidden entries are omitted and regenerating after changing the tree never brings back removed options.
+
+```js
+program.completion('bash');
+program.completion({ shell: 'zsh', executable: 'mycli' });
+commander.generateCompletion(program, 'fish');
+```
+
+The generated script is capped at 200,000 bytes. If a very large command tree does not fit, later completion entries are omitted rather than embedding descriptions or formatted help text.
+
 ## Custom event listeners
 
 You can execute custom actions by listening to `command` and `option` events.

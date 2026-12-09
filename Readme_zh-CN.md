@@ -891,6 +891,18 @@ program.configureHelp({
 });
 ```
 
+## Shell 补全
+
+可以根据当前命令树生成 Bash、Zsh、Fish 或 PowerShell 的静态补全脚本。用户按 Tab 时不会调用 CLI；脚本包含当前注册的命令、别名、可见选项和固定的 `choices` 值。隐藏项会被排除，修改命令树后重新生成也不会带回已删除的选项。
+
+```js
+program.completion('bash');
+program.completion({ shell: 'zsh', executable: 'mycli' });
+commander.generateCompletion(program, 'fish');
+```
+
+生成的脚本最大为 200,000 字节。如果超大的命令树无法全部放入，会省略靠后的补全项，而不是写入描述或格式化后的帮助文本。
+
 ## 自定义事件监听
 
 监听命令和选项可以执行自定义函数。
